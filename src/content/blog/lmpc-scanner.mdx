@@ -1,0 +1,59 @@
+---
+title: "LMPC Scanner: Reviewable Label Checks for SIH 2026"
+coverImage: "/images/blogs/covers/lmpc-scanner.svg"
+date: "December 5, 2026"
+summary: "A working SIH 2026 prototype that turns packaged-commodity label images into structured evidence for human review."
+category: "SIH 2026 · Edge AI"
+readTime: "7 min read"
+heroNote: "Detection and OCR can support a reviewer; they cannot replace one."
+sections:
+  - "Turn packaging into structured evidence"
+  - "Treat OCR as input to the rules"
+  - "Route a scan through review"
+  - "Name the prototype's limits"
+tags:
+  - SIH 2026
+  - YOLO26n
+  - OCR
+  - Streamlit
+  - Legal Metrology
+---
+
+As part of Team Hack4Change’s SIH 2026 project for problem statement 26034, I worked on an edge-deployable prototype for reviewing declarations on pre-packaged commodities. The goal is to help an inspector collect and explain evidence from a product label, not to issue an autonomous legal notice.
+
+The application is built around a local Streamlit workflow with image upload, local camera, and browser-camera capture. A YOLO26n detector looks for seven regions: generic name, net quantity, maximum retail price, date, manufacturer, consumer care, and dietary symbol. The system crops detected regions, runs OCR through its available backend, and passes the extracted candidates to deterministic checks.
+
+## Turn packaging into structured evidence
+
+The scanner retains more than a final pass or fail label. It can present detections, OCR confidence, parsing evidence, dietary-symbol classification, and report data together. The capture and review path also stores scan evidence and hashes, which gives a verifier something concrete to inspect when a result needs context.
+
+Preprocessing and OCR are imperfect on reflective wrappers, curved surfaces, low-contrast print, and dot-matrix text. Keeping candidates and confidence visible makes those weak inputs easier to identify than if the app returned a single unqualified answer.
+
+## Treat OCR as input to the rules
+
+The rule engine evaluates extracted text against deterministic checks for declarations such as price, quantity, dates, and consumer information. OCR output is evidence for review, not a legal conclusion by itself. Dietary-symbol detection is an advisory classification path, separate from text recognition.
+
+Some coverage remains incomplete: generic-name and manufacturer rules need more work, date requirements need clearer separation, and legal applicability still needs validation. The implementation also has known rule-engine cleanup work, so a result should be read with its evidence and review state rather than treated as authoritative on its own.
+
+## Route a scan through review
+
+The prototype supports Inspector, Verifier, and Admin workspaces. An inspector submits a scan as pending; a verifier can inspect the evidence and explanations before approving or overriding it with a written reason; an administrator can review audit activity and manage accounts. SQLite supports a self-contained demonstration, with MySQL also available for deployments that need it.
+
+The current served detector was trained before repaired dataset labels were available. Retraining and broader validation are next steps, along with testing difficult packaging and confirming how statutory rules apply in real inspections.
+
+## Name the prototype's limits
+
+This is a working hackathon prototype for technical validation, not a legally authoritative enforcement system. It has not established field acceptance or production deployment security, and its results should not be used as a substitute for a qualified human verifier. The SIH team update linked below was authored by my teammate and reshared by me.
+
+<EvidencePanel>
+  <EvidenceItem
+    title="SIH 2026 Team Update - Profile Activity"
+    href="https://lnkd.in/p/gxRNcqS3"
+    kind="LinkedIn Post"
+  />
+  <EvidenceItem
+    title="LMPC Scanner - Source Repository"
+    href="https://github.com/tanmaysinhx14/LMPC-Scanner"
+    kind="Source code"
+  />
+</EvidencePanel>

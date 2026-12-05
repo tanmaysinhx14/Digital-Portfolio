@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="72" y1="42" x2="1128" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2EEFF"/>
+      <stop offset="1" stop-color="#DCD5F6"/>
+    </linearGradient>
+    <linearGradient id="pack" x1="366" y1="102" x2="818" y2="553" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#E9E3D8"/>
+    </linearGradient>
+    <filter id="shadow" x="279" y="73" width="692" height="541" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v640H0z"/>
+  <circle cx="1042" cy="119" r="191" fill="#A696E7" fill-opacity=".2"/>
+  <circle cx="128" cy="553" r="177" fill="#FFFFFF" fill-opacity=".48"/>
+  <path d="M0 468c168-43 291-27 425 21 152 55 281 61 418 11 133-49 243-57 357-13v153H0V468Z" fill="#C8BFEF" fill-opacity=".54"/>
+  <rect x="337" y="105" width="566" height="455" rx="28" fill="#45376F" fill-opacity=".18" filter="url(#shadow)"/>
+  <path d="M363 89h482l56 58v378a23 23 0 0 1-23 23H363a23 23 0 0 1-23-23V112a23 23 0 0 1 23-23Z" fill="url(#pack)" stroke="#C7BFAF" stroke-width="3"/>
+  <path d="M845 89v42a16 16 0 0 0 16 16h40" stroke="#D3CABB" stroke-width="3"/>
+  <rect x="386" y="126" width="437" height="58" rx="12" fill="#374C67"/>
+  <rect x="408" y="148" width="196" height="12" rx="6" fill="#FFFDF6"/>
+  <rect x="612" y="149" width="176" height="10" rx="5" fill="#D7E1EF" fill-opacity=".86"/>
+  <rect x="386" y="207" width="437" height="91" rx="13" fill="#F6F2E8" stroke="#E0D9CA" stroke-width="2"/>
+  <rect x="406" y="225" width="130" height="9" rx="4.5" fill="#817A70"/>
+  <rect x="406" y="245" width="373" height="8" rx="4" fill="#B6AFA3"/>
+  <rect x="406" y="266" width="319" height="8" rx="4" fill="#C5BEB2"/>
+  <rect x="386" y="316" width="209" height="88" rx="13" fill="#F7F3E9" stroke="#DED7CA" stroke-width="2"/>
+  <rect x="612" y="316" width="211" height="88" rx="13" fill="#F7F3E9" stroke="#DED7CA" stroke-width="2"/>
+  <rect x="406" y="334" width="81" height="8" rx="4" fill="#7B7468"/>
+  <rect x="406" y="354" width="111" height="14" rx="7" fill="#4F4A43"/>
+  <rect x="632" y="334" width="97" height="8" rx="4" fill="#7B7468"/>
+  <rect x="632" y="354" width="145" height="14" rx="7" fill="#4F4A43"/>
+  <rect x="386" y="422" width="437" height="82" rx="13" fill="#F7F3E9" stroke="#DED7CA" stroke-width="2"/>
+  <rect x="406" y="441" width="120" height="8" rx="4" fill="#7B7468"/>
+  <rect x="406" y="461" width="185" height="14" rx="7" fill="#4F4A43"/>
+  <path d="M375 115h-25v34m488-34h25v34M375 519h-25v-34m488 34h25v-34" stroke="#775ED1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="398" y="214" width="408" height="77" rx="9" stroke="#49A981" stroke-width="4"/>
+  <rect x="398" y="322" width="185" height="77" rx="9" stroke="#7D67D8" stroke-width="4"/>
+  <rect x="623" y="322" width="190" height="77" rx="9" stroke="#E5A744" stroke-width="4"/>
+  <rect x="397" y="428" width="414" height="69" rx="9" stroke="#4C99C5" stroke-width="4"/>
+  <rect x="931" y="166" width="172" height="114" rx="22" fill="#FFFFFF" fill-opacity=".84" stroke="#D6D0E8" stroke-width="2"/>
+  <circle cx="972" cy="207" r="17" fill="#DDD5FA"/>
+  <path d="M963 207h18m-9-9v18" stroke="#755ED0" stroke-width="3" stroke-linecap="round"/>
+  <rect x="1002" y="199" width="76" height="9" rx="4.5" fill="#655B83"/>
+  <rect x="961" y="239" width="116" height="8" rx="4" fill="#B6B0C6"/>
+  <rect x="931" y="308" width="172" height="114" rx="22" fill="#FFFFFF" fill-opacity=".84" stroke="#D6D0E8" stroke-width="2"/>
+  <circle cx="972" cy="349" r="17" fill="#D8F1E5"/>
+  <path d="m965 349 5 5 9-11" stroke="#2F9873" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1002" y="341" width="65" height="9" rx="4.5" fill="#655B83"/>
+  <rect x="961" y="381" width="116" height="8" rx="4" fill="#B6B0C6"/>
+  <path d="M903 219h27m-27 142h27" stroke="#755ED0" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 8"/>
+</svg>

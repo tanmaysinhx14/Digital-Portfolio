@@ -1,0 +1,59 @@
+---
+title: "CivicConnect: Turning Community Reports Into Workable Issues"
+coverImage: "/images/blogs/covers/civic-connect.svg"
+date: "December 5, 2026"
+summary: "How CivicConnect combines citizen reports, image analysis, mapped issues, and role-based follow-up in one civic workflow."
+category: "Civic Technology"
+readTime: "6 min read"
+heroNote: "A report becomes useful when people can act on it."
+sections:
+  - "Start with a useful report"
+  - "Group reports without losing evidence"
+  - "Give each role a next step"
+  - "Keep the current limits visible"
+tags:
+  - PHP
+  - FastAPI
+  - YOLO
+  - React Native
+  - Civic technology
+---
+
+CivicConnect is an evidence-backed issue reporting and resolution platform. A citizen submits a photo, location, and description; the system analyzes the image, keeps the original report available, and gives administrators and field workers a shared way to follow the issue.
+
+The web application is the reference implementation. The mobile client is being introduced incrementally against the same PHP, MariaDB/MySQL, and FastAPI services, so the project can support online-first citizen and worker workflows without moving database access into the clients.
+
+## Start with a useful report
+
+A report needs enough context for someone else to understand it. CivicConnect collects the citizen’s description, location, and image, then sends the image through a local FastAPI service using an Ultralytics YOLO detector. The current detector focuses on visible public-space issues such as potholes, garbage, and graffiti.
+
+The model output is a preview for the workflow. PHP re-analyzes the final upload before it is stored, and the AI remains decision support rather than an autonomous enforcement decision. That boundary keeps the image result reviewable instead of treating a detection as a confirmed civic violation.
+
+## Group reports without losing evidence
+
+Several people may report the same nearby issue. CivicConnect can group nearby reports in the same category under a canonical issue while preserving each citizen’s individual report and evidence. This gives the operations view one item to assign without discarding the context that came from the community.
+
+The Community Feed and City Pulse map surface issue and status information from the database. MapLibre provides the web map, while the mobile workflows can use the shared APIs for reporting, issue details, and status updates.
+
+## Give each role a next step
+
+The platform connects citizen reporting to work management. Administrators can assign work or review a worker request. Field workers can update permitted statuses, and citizens can follow the issue and its history. The web application remains the administrator workspace; the native client covers the citizen and field-worker flows that are currently connected to the backend.
+
+That separation helped me treat the project as an operational workflow rather than a map with pins. A report has to retain its evidence, move to a person who can respond, and show the citizen what happened next.
+
+## Keep the current limits visible
+
+CivicConnect is still under active development. Push notification delivery, offline report and status writes, a native administrator workspace, and mobile completion-photo evidence are not production-complete. Store release validation, physical-device testing, accessibility review, and operational monitoring also remain to be done. The project does not promise a resolution time, predict future incidents, or connect directly to municipal systems.
+
+<EvidencePanel>
+  <EvidenceItem
+    title="SIH 2026 Team Update - Profile Activity"
+    href="https://lnkd.in/p/gxRNcqS3"
+    kind="LinkedIn Post"
+  />
+  <EvidenceItem
+    title="CivicConnect - Source Repository"
+    href="https://github.com/tanmaysinhx-14/Civic-Connect"
+    kind="Source code"
+  />
+</EvidencePanel>

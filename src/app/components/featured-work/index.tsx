@@ -22,17 +22,10 @@ const FeaturedWork = ({ projects }: FeaturedWorkProps) => {
           <div className="work-grid p-3">
             <div className="row g-2">
               {projects.map((value) => {
-                const projectHref = value.link || "#";
-
                 return (
                 <div key={value.title} className="col-12 col-md-6">
                     <div className="work-card h-100 d-flex flex-column gap-4">
-                      <Link
-                        href={projectHref}
-                        target={value.link ? "_blank" : undefined}
-                        rel={value.link ? "noopener noreferrer" : undefined}
-                        className="project-image-link"
-                      >
+                      <div className="project-image-frame">
                         <Image
                           src={value.image}
                           alt={value.title}
@@ -40,24 +33,10 @@ const FeaturedWork = ({ projects }: FeaturedWorkProps) => {
                           height={450}
                           className="project-image"
                         />
-                      </Link>
+                      </div>
 
                       <div className="d-flex flex-column gap-3 px-md-2">
-                        <Link
-                          href={projectHref}
-                          target={value.link ? "_blank" : undefined}
-                          rel={value.link ? "noopener noreferrer" : undefined}
-                          className="project-title-link text-decoration-none"
-                        >
-                          <h4 className="mb-0">{value.title}</h4>
-                          <Image
-                            src="/images/icon/tile-arrow-icon.svg"
-                            alt="open project"
-                            width={18}
-                            height={18}
-                            className="project-title-arrow"
-                          />
-                        </Link>
+                        <h4 className="mb-0 project-card-title">{value.title}</h4>
 
                         {value.developmentStatus && (
                           <div>
@@ -86,10 +65,20 @@ const FeaturedWork = ({ projects }: FeaturedWorkProps) => {
                           ))}
                         </div>
                         {value.title.toLowerCase().includes("academic erp") && (
-                          <Link href="/blogs/academic-erp" className="project-notes-link">Read the project note <span aria-hidden="true">↗</span></Link>
+                          <Link href="/blogs/academic-erp" className="project-action-link">Read the project note <span aria-hidden="true">↗</span></Link>
                         )}
                         {value.title.toLowerCase().includes("aiproctor") && (
-                          <Link href="/blogs/building-ai-proctor" className="project-notes-link">Read the project note <span aria-hidden="true">↗</span></Link>
+                          <Link href="/blogs/building-ai-proctor" className="project-action-link">Read the project note <span aria-hidden="true">↗</span></Link>
+                        )}
+                        {value.link && (
+                          <Link
+                            href={value.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-action-link"
+                          >
+                            GitHub Link <span aria-hidden="true">↗</span>
+                          </Link>
                         )}
                       </div>
                     </div>

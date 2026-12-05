@@ -271,8 +271,7 @@ h5 {
 .site-mobile-nav-link:focus-visible,
 .icon-button:focus-visible,
 .hero-cta:focus-visible,
-.project-image-link:focus-visible,
-.project-title-link:focus-visible,
+.project-action-link:focus-visible,
 .social-tile:focus-visible {
   outline: 2px solid var(--portfolio-focus-ring);
   outline-offset: 3px;
@@ -642,7 +641,7 @@ h5 {
   transform: translateY(-2px);
 }
 
-.project-image-link {
+.project-image-frame {
   display: block;
   overflow: hidden;
   border-radius: 1rem;
@@ -663,26 +662,8 @@ h5 {
   transform: scale(1.1);
 }
 
-.project-title-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+.project-card-title {
   color: var(--portfolio-primary);
-}
-
-.project-title-arrow {
-  display: block;
-  width: auto;
-  height: auto;
-  transform-origin: center;
-  transition: transform 0.25s ease;
-}
-
-.work-card:hover .project-title-arrow,
-.work-card:focus-within .project-title-arrow,
-.project-title-link:focus-visible .project-title-arrow,
-.project-title-link:hover .project-title-arrow {
-  transform: translateX(0.2rem) rotate(45deg);
 }
 
 .experience-item {
@@ -1287,7 +1268,7 @@ h5 {
   background: #fff;
 }
 
-.portfolio-section-work .project-image-link {
+.portfolio-section-work .project-image-frame {
   aspect-ratio: 16 / 9;
   border-radius: 0.8rem;
   box-shadow: none;
@@ -1300,18 +1281,13 @@ h5 {
   object-fit: cover;
 }
 
-.portfolio-section-work .project-title-link h4 {
+.portfolio-section-work .project-card-title {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.045em;
 }
 
-.portfolio-section-work .project-title-link {
-  justify-content: space-between;
-  width: 100%;
-}
-
-.project-notes-link {
+.project-action-link {
   display: inline-flex;
   width: fit-content;
   align-items: center;
@@ -1322,11 +1298,11 @@ h5 {
   text-decoration: none;
 }
 
-.project-notes-link:hover span {
+.project-action-link:hover span {
   transform: translate(2px, -2px);
 }
 
-.project-notes-link span {
+.project-action-link span {
   transition: transform 0.2s ease;
 }
 
@@ -1759,6 +1735,17 @@ h5 {
     #f1edf9;
 }
 
+.blog-card-art-image {
+  z-index: 0;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.blog-post-card:hover .blog-card-art-image,
+.blog-post-card:focus-visible .blog-card-art-image {
+  transform: scale(1.04);
+}
+
 .blog-post-card[data-topic="vision"] .blog-card-art {
   background:
     radial-gradient(circle at 70% 45%, rgba(96, 210, 187, 0.26), transparent 11rem),
@@ -1777,7 +1764,13 @@ h5 {
   position: absolute;
   top: 1.4rem;
   left: 1.5rem;
-  color: rgba(28, 33, 43, 0.58);
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: rgba(28, 33, 43, 0.76);
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
 }
 
 .blog-card-art-glyph {
@@ -1796,11 +1789,12 @@ h5 {
 
 .blog-card-art-caption {
   padding: 0.45rem 0.7rem;
-  border: 1px solid rgba(28, 33, 43, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   color: #353246;
   letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
 }
 
 .blog-card-orbit {
@@ -2311,6 +2305,61 @@ h5 {
   display: block;
   margin-bottom: 0.25rem;
   color: #293243;
+}
+
+.blog-evidence-panel {
+  padding: 1.2rem 1.35rem;
+  margin: 3rem 0 1rem;
+  border: 1px solid var(--blog-line);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #fff, var(--blog-accent-soft));
+}
+
+.blog-evidence-panel h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.blog-evidence-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.blog-evidence-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--blog-line);
+}
+
+.blog-evidence-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.blog-evidence-link {
+  width: fit-content;
+  font-weight: 700;
+}
+
+.blog-evidence-kind {
+  align-self: center;
+  color: #697386;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.blog-evidence-attestation {
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  color: #596477;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
 .blog-divider {

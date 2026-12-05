@@ -1,0 +1,56 @@
+---
+title: "Auditing Deletion Claims for HackerRank Orchestrate 2026"
+coverImage: "/images/blogs/covers/hackerrank-orchestrate.svg"
+date: "December 5, 2026"
+summary: "A deterministic pipeline for checking whether deletion evidence supports a complete, incomplete, or inapplicable result."
+category: "Hackathon Project"
+readTime: "7 min read"
+heroNote: "A deletion status is a claim to verify against the evidence."
+sections:
+  - "Follow deletion across systems"
+  - "Turn findings into an ordered plan"
+  - "Measure only what the public sample shows"
+  - "Keep hidden performance unknown"
+tags:
+  - HackerRank Orchestrate 2026
+  - Python
+  - Data deletion
+  - Deterministic systems
+---
+
+For HackerRank Orchestrate’s October 2026 challenge, I built a pipeline to audit whether a personal-data deletion request was actually completed. A workflow can report success while a record remains in a replica, log, attachment, search index, export, archive, or backup; a later sync or restore can also bring data back.
+
+The solution is a deterministic Python 3.10+ pipeline using the standard library. It reads the challenge’s request and evidence files, determines whether deletion was requested, and produces one output row per request without calling an external model API.
+
+## Follow deletion across systems
+
+The challenge required looking across multiple evidence types rather than trusting a workflow status at face value. The pipeline checks the supplied data and activity records, including operation results and resource states, to identify remaining data or a recreation risk. When evidence does not establish that a resource belongs to a person, the system avoids attaching it by guesswork.
+
+That distinction matters: an empty query, a positive row count, and a not-found response can each mean something different. The evidence has to be read in context before it can support a deletion conclusion.
+
+## Turn findings into an ordered plan
+
+For each request, the output status is `COMPLETE`, `INCOMPLETE`, or `NOT_APPLICABLE`. The accompanying ordered steps record findings, remediation, and verification, with references back to the supplied evidence. A structural evaluator checks row coverage, JSON shape, evidence references, and step ordering.
+
+## Measure only what the public sample shows
+
+On the supplied 32-request public sample, the evaluation report records deletion-status accuracy of 31/32 (96.88%) and exact-row accuracy of 10/32 (31.25%). Eight participant-created edge cases passed. The full dataset output contained 518 rows for 518 requests and passed the local structure checks with zero validation errors.
+
+These numbers describe separate checks: status classification on the labeled sample, exact agreement on the full output row, custom cases, and output structure. They do not predict performance on hidden labels.
+
+## Keep hidden performance unknown
+
+The public sample still has one status miss, and exact-row agreement is lower because each ordered evidence and remediation step must also match. The challenge’s hidden canonical labels were not available for local evaluation, so I do not claim a hidden-set score or a placement. The project was a useful exercise in evidence handling, deterministic decisions, and making uncertainty explicit.
+
+<EvidencePanel>
+  <EvidenceItem
+    title="HackerRank Orchestrate - Source Repository"
+    href="https://github.com/tanmaysinhx14/HackerRank-Orchestrate-2026"
+    kind="Source code"
+  />
+  <EvidenceItem
+    title="HackerRank Orchestrate - Participation Certificate"
+    href="https://www.linkedin.com/in/tanmaysinhx14/overlay/Certifications/225673856/treasury/?profileId=ACoAAF0bjGUBQ94ws5jHviWhsPp-iz_xk-G4zHM"
+    kind="Certification"
+  />
+</EvidencePanel>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPostsMeta } from "@/lib/mdx";
@@ -48,10 +49,19 @@ export default function BlogList() {
                 <div key={post.slug} className="col">
                   <Link href={`/blogs/${post.slug}`} className="card blog-post-card h-100" data-topic={topic}>
                     <div className="blog-card-art" aria-hidden="true">
-                      <div className="blog-card-orbit blog-card-orbit-one" />
-                      <div className="blog-card-orbit blog-card-orbit-two" />
+                      {post.coverImage ? (
+                        <Image
+                          src={post.coverImage}
+                          alt=""
+                          fill
+                          sizes="(max-width: 991px) 100vw, 50vw"
+                          className="blog-card-art-image"
+                          unoptimized={post.coverImage.endsWith(".svg")}
+                        />
+                      ) : (
+                        <span className="blog-card-art-glyph">{topic === "vision" ? "◉" : "⌘"}</span>
+                      )}
                       <span className="blog-card-art-index">FIELD NOTE&nbsp; / &nbsp;{String(index + 1).padStart(2, "0")}</span>
-                      <span className="blog-card-art-glyph">{topic === "vision" ? "◉" : "⌘"}</span>
                       <span className="blog-card-art-caption">{post.category ?? "Project journal"}</span>
                     </div>
                     <div className="card-body blog-card-body">

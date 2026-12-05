@@ -9,6 +9,7 @@ export type PostMeta = {
   title: string;
   date: string;
   summary: string;
+  coverImage?: string;
   category?: string;
   readTime?: string;
   heroNote?: string;

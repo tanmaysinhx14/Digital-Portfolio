@@ -1,0 +1,62 @@
+---
+title: "TableReady at the Amazon Developer Hackathon"
+coverImage: "/images/blogs/covers/tableready.svg"
+date: "December 5, 2026"
+summary: "A local Alexa+ track simulation that uses a real MCP connection to plan a quick vegetarian or vegan dinner from pantry ingredients."
+category: "Hackathon Project"
+readTime: "6 min read"
+heroNote: "Make the tool call visible, then make each write reviewable."
+sections:
+  - "Plan around what is already in the pantry"
+  - "Show the MCP interaction"
+  - "Keep the demo boundary honest"
+  - "What I learned from the build"
+tags:
+  - Amazon Developer Hackathon
+  - MCP
+  - TypeScript
+  - React
+  - Streamable HTTP
+---
+
+TableReady was my submission to the Alexa+ track of the Amazon Developer Hackathon. It helps plan a quick vegetarian or vegan dinner from pantry ingredients, then makes the application’s interaction with its MCP server visible in the browser.
+
+The project brought together a React and TypeScript client with a self-hosted server. Instead of hiding the tool layer behind a mock response, the interface shows the MCP request trace and asks for confirmation before saving a change.
+
+## Plan around what is already in the pantry
+
+The browser lets a person choose a time budget and serving count, browse recipe options, compare pantry matches with missing ingredients, and manage a shopping list or preparation reminder. The idea was to make a small planning task feel grounded in the ingredients already at hand.
+
+When the user changes pantry data, the app presents a preview and asks for confirmation before the server saves it. A one-use server token binds that preview to the requested write. It does not claim that a token alone represents human approval from other MCP clients.
+
+## Show the MCP interaction
+
+The browser client connects to the self-hosted server using MCP Streamable HTTP. The visible trace includes initialization and tool discovery as well as calls made during planning. The server also exposes a pantry resource and a planning prompt, so the demo can show more than one kind of MCP capability.
+
+This made the protocol part of the product story. Someone reviewing the demo can see the client/server boundary and the actual request flow instead of taking a slide’s word for it.
+
+## Keep the demo boundary honest
+
+TableReady is a local Alexa+ simulation. It does not connect to Alexa+, an AWS-backed service, a model API, or a grocery service, and it does not send notifications. The project is an implementation of a hackathon concept, not an Alexa+ integration or a production meal-planning service.
+
+## What I learned from the build
+
+The most useful constraint was making the real protocol interaction visible while keeping writes reviewable. The project post linked here describes the submission and its scope; it does not claim a winning placement.
+
+<EvidencePanel>
+  <EvidenceItem
+    title="TableReady - Profile Activity"
+    href="https://lnkd.in/p/gDMzrX2g"
+    kind="LinkedIn post"
+  />
+  <EvidenceItem
+    title="TableReady - Project Submission"
+    href="https://devpost.com/software/tableready-pk5tqh"
+    kind="Hackathon submission"
+  />
+  <EvidenceItem
+    title="TableReady - Source Repository"
+    href="https://github.com/tanmaysinhx14/Amazon-Developer-Hackathon-2026"
+    kind="Source code"
+  />
+</EvidencePanel>

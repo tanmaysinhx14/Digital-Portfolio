@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { HTMLAttributes, ReactNode } from "react";
+import { Children, type HTMLAttributes, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -121,6 +121,54 @@ function Callout({
   );
 }
 
+function EvidencePanel({ children }: { children?: ReactNode }) {
+  const items = Children.toArray(children).filter(
+    (child) => typeof child !== "string" || child.trim().length > 0,
+  );
+
+  if (items.length === 0) return null;
+
+  return (
+    <section className="blog-evidence-panel" aria-labelledby="blog-evidence-title">
+      <h2 id="blog-evidence-title">References &amp; evidence</h2>
+      <ul className="blog-evidence-list">{items}</ul>
+    </section>
+  );
+}
+
+function EvidenceItem({
+  title,
+  href,
+  kind,
+  attestation,
+}: {
+  title: string;
+  href: string;
+  kind: string;
+  attestation?: string;
+}) {
+  const external = /^https?:\/\//i.test(href);
+
+  return (
+    <li className="blog-evidence-item">
+      <a
+        className="blog-evidence-link"
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+      >
+        {title}<span aria-hidden="true"> ↗</span>
+      </a>
+      <span className="blog-evidence-kind">{kind}</span>
+      {attestation ? (
+        <p className="blog-evidence-attestation">
+          <strong>Author attestation:</strong> {attestation}
+        </p>
+      ) : null}
+    </li>
+  );
+}
+
 const mdxComponents = {
   h2: ({ children, ...props }: HTMLAttributes<HTMLHeadingElement>) => {
     const text = typeof children === "string" ? children : "";
@@ -144,6 +192,8 @@ const mdxComponents = {
   Metric,
   ProjectShot,
   Callout,
+  EvidencePanel,
+  EvidenceItem,
 };
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
